@@ -28,4 +28,24 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   calendar.render();
+
+  // Pulsante + Nuovo Evento
+  document.getElementById('addEventBtn').addEventListener('click', function() {
+    const dateStr = prompt("Inserisci la data dell'evento (YYYY-MM-DD):");
+    if (!dateStr) return;
+    const title = prompt("Titolo dell'evento:");
+    if (!title) return;
+
+    const event = {
+      title: title,
+      start: dateStr,
+      allDay: true
+    };
+
+    calendar.addEvent(event);
+
+    // salva nel localStorage
+    savedEvents.push(event);
+    localStorage.setItem('myEvents', JSON.stringify(savedEvents));
+  });
 });
